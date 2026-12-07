@@ -1,4 +1,4 @@
-# ClipsReal — Clipagem Automática com IA para GTA VI (`@BabyDragonOFC`)
+# ClipsReal — Clipagem Automática com IA
 
 Ferramenta própria e 100% local inspirada na engenharia reversa da plataforma Real Oficial, feita para transformar lives, VODs, trailers e gameplays de **GTA 6** em **YouTube Shorts (9:16)** e **Compilações Longas (16:9)** prontos para publicar — com legendas dinâmicas, título, descrição, hashtags, tags de vídeo longo, thumbnail e **Score de Viralização (0–100)**.
 
