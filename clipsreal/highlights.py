@@ -119,16 +119,16 @@ def _window_has_activity(transcript: list[dict], signals: dict, a: float, b: flo
     return any(a <= t <= b for t in (signals.get("scenes") or []))
 
 
-PROMPT_PT = """Você é o melhor editor de cortes virais de GTA 6 (GTA VI) e livestreams do YouTube Brasil.
+PROMPT_PT = """Você é o melhor editor de cortes virais para YouTube Shorts, Instagram Reels e TikTok (qualquer nicho: lives, podcasts, entrevistas, games, vlogs, esportes, notícias e entretenimento).
 Canal: {channel} ({handle}) — nicho: {niche}.
 Vídeo de origem: "{title}" (duração total {duration:.0f}s). Trecho analisado: {a:.0f}s até {b:.0f}s.
 
-Sua tarefa: encontrar os MELHORES momentos reais deste trecho para virar YouTube Shorts.
-Priorize momentos genuínos de live e gameplay:
-- Reações fortes e espontâneas (gargalhadas, sustos, choque, gritos, rage, incredulidade)
-- Momentos engraçados, fails, piadas, interações rápidas com o chat ou situações absurdas
-- Curiosidade/revelação (segredos, detalhes, easter eggs, física, polícia, personagens) e clímax de ação
-- Gancho imediato nos primeiros 1–3 segundos e payoff claro no final, funcionando SEM contexto da live toda.
+Sua tarefa: encontrar os MELHORES momentos reais deste trecho para virar cortes verticais virais.
+Priorize momentos genuínos e envolventes:
+- Reações fortes e espontâneas (gargalhadas, sustos, choque, gritos, emoção, incredulidade)
+- Momentos engraçados, fails, piadas, interações rápidas, frases marcantes, debates ou situações absurdas
+- Curiosidades, revelações, segredos, reviravoltas, detalhes ocultos ou clímax de ação/gameplay
+- Gancho imediato nos primeiros 1–3 segundos e payoff claro no final, funcionando SEM precisar do contexto do vídeo inteiro.
 {video_note}
 
 TRANSCRIÇÃO DO TRECHO (segundos absolutos):
@@ -148,26 +148,26 @@ Regras:
 - Comece exatamente no gancho/reação (nunca em silêncio ou enrolação) e termine logo após o payoff.
 - Retorne entre {min_n} e {n} candidatos distintos distribuídos ao longo de {a:.0f}s–{b:.0f}s (não pare com poucos se houver bons momentos).
 - Avalie as notas (0-10) com justiça: momentos realmente engraçados, reativos ou empolgantes devem receber 7–9; ouro viral 9–10; mornos 4–6.
-- REGRA ESTRITA DE IDIOMA: Escreva TODOS os campos de texto ("hook", "category", "reason") estritamente em PORTUGUÊS (mantendo apenas nomes próprios como Lucia, Jason, Vice City, GTA 6). Não misture frases em inglês.
+- REGRA ESTRITA DE IDIOMA: Escreva TODOS os campos de texto ("hook", "category", "reason") estritamente em PORTUGUÊS (mantendo apenas nomes próprios ou títulos citados no vídeo). Não misture frases em inglês.
 
 Responda SOMENTE JSON neste formato:
 {{"clips":[{{"start":12.5,"end":41.0,
   "hook":"TEXTO DE GANCHO NA TELA (máx 6 palavras, MAIÚSCULAS, EM PORTUGUÊS)",
-  "category":"humor|reação|fail|ação|revelação|easter egg|bug|polêmica|gameplay insana",
+  "category":"humor|reação|fail|ação|revelação|curiosidade|debate|polêmica|momento épico",
   "reason":"por que vai viralizar (1 frase em português)",
   "scores":{{"hook":0-10,"emotion":0-10,"value":0-10,"trend":0-10,"standalone":0-10}}}}]}}
 """
 
-PROMPT_EN = """You are the top viral GTA 6 (Grand Theft Auto VI) and livestream YouTube Shorts editor.
+PROMPT_EN = """You are the top viral short-form video editor for YouTube Shorts, Instagram Reels, and TikTok across all niches (livestreams, podcasts, interviews, gaming, vlogs, sports, commentary, entertainment).
 Channel: {channel} ({handle}) — niche: {niche}.
 Source video: "{title}" (total duration {duration:.0f}s). Analyzed segment: {a:.0f}s to {b:.0f}s.
 
-Your task: find the BEST real moments in this segment to turn into viral YouTube Shorts.
-Prioritize genuine livestream and gameplay highlights:
-- Authentic reactions & high emotion (hard laughs, jumpscares, shock, screams, rage, disbelief, hype)
-- Funny moments, fails, comedic timing, quick chat banter, or absurd/unexpected situations
-- Curiosity/reveals (secrets, details, easter eggs, physics, police AI, characters) and intense action payoffs
-- Strong hook in the first 1–3 seconds and clean payoff at the end, working WITHOUT needing context from the rest of the stream.
+Your task: find the BEST real moments in this segment to turn into viral vertical clips.
+Prioritize genuine, high-retention highlights:
+- Authentic reactions & high emotion (hard laughs, jumpscares, shock, hype, disbelief, emotion)
+- Funny moments, fails, comedic timing, sharp quotes, debates, chat banter, or unexpected turns
+- Curiosity/reveals (secrets, details, plot twists, insights, clutch plays, intense action payoffs)
+- Strong hook in the first 1–3 seconds and clean payoff at the end, working WITHOUT needing context from the full video.
 {video_note}
 
 SEGMENT TRANSCRIPT (absolute seconds):
@@ -187,12 +187,12 @@ Rules:
 - Start right on the hook/setup (never in silence or dead air) and end right after the payoff.
 - Return between {min_n} and {n} distinct, non-overlapping candidates distributed across {a:.0f}s–{b:.0f}s (do not stop early when good moments exist).
 - Calibrate scores (0-10) fairly: genuinely funny, reactive, or exciting moments should score 7–9; standout viral gold 9–10; mild moments 4–6.
-- STRICT LANGUAGE RULE: Write ALL generated text fields ("hook", "category", "reason") strictly in ENGLISH ONLY. Never use Portuguese or mix languages.
+- STRICT LANGUAGE RULE: Write ALL generated text fields ("hook", "category", "reason") strictly in ENGLISH ONLY (preserving only proper names mentioned in the video). Never mix in Portuguese or other languages.
 
 Reply ONLY with valid JSON in this exact format:
 {{"clips":[{{"start":12.5,"end":41.0,
   "hook":"ON-SCREEN HOOK TEXT (max 6 words, ALL CAPS, ENGLISH ONLY)",
-  "category":"comedy|reaction|fail|action|reveal|easter egg|bug|controversy|insane gameplay",
+  "category":"comedy|reaction|fail|action|reveal|curiosity|debate|controversy|epic moment",
   "reason":"why this will go viral (1 short sentence in English)",
   "scores":{{"hook":0-10,"emotion":0-10,"value":0-10,"trend":0-10,"standalone":0-10}}}}]}}
 """
@@ -319,35 +319,28 @@ def _heuristic_hook(text: str, keywords: list[str], idx: int, lang: str = "pt") 
     rx_hits, _ = virality.reaction_intensity(text)
     en = lang_utils.is_english(lang)
     if any(k in low for k in ("haha", "lmao", "lmfao", "lol", "kkk", "rsrs", "funny", "engraçad", "morri", "socorro")):
-        return (("THIS STREAM MOMENT IS HILARIOUS 😂", "comedy", "laughter/comedy reaction + energy burst")
-                if en else ("ESSE MOMENTO DA LIVE É HILÁRIO 😂", "humor", "risada/humor na live + pico de energia"))
+        return (("THIS MOMENT IS HILARIOUS 😂", "comedy", "laughter/comedy reaction + energy burst")
+                if en else ("ESSE MOMENTO É HILÁRIO 😂", "humor", "risada/humor + pico de energia"))
     if rx_hits >= 1:
-        return (("LIVE REACTION GOING CRAZY 😱", "reaction", "strong live reaction + sudden audio burst")
-                if en else ("REAÇÃO ABSURDA AO VIVO 😱", "reação", "reação espontânea na live + pico de energia"))
-    if any(k in low for k in ("easter egg", "segredo", "secret", "detalhe", "detail", "ninguém percebeu", "nobody noticed")):
-        return (("NOBODY NOTICED THIS IN GTA 6!", "easter egg", "hidden secret/detail + audio energy spike")
-                if en else ("NINGUÉM PERCEBEU ISSO NO GTA 6!", "easter egg", "segredo/detalhe oculto + pico de energia"))
-    if any(k in low for k in ("polícia", "police", "cop", "perseguição", "chase", "assalto", "robbery", "heist", "stick up")):
-        return (("INSANE CHASE IN VICE CITY!", "action", "high tension/action + audio spike")
-                if en else ("PERSEGUIÇÃO INSANA EM VICE CITY!", "ação", "alta tensão/ação + pico de áudio"))
-    if any(k in low for k in ("bug", "glitch", "física", "physics")):
-        return (("LOOK AT GTA 6 PHYSICS 😱", "bug", "unexpected physics/moment + energy spike")
-                if en else ("OLHA A FÍSICA DO GTA 6 😱", "bug", "física/momento inesperado + pico de energia"))
-    if any(k in low for k in ("lucia", "jason")):
-        name = "LUCIA" if "lucia" in low else "JASON"
-        return ((f"LOOK WHAT {name} DID IN GTA 6!", "insane gameplay", "protagonist spotlight + energy spike")
-                if en else (f"OLHA O QUE {name} FEZ NO GTA 6!", "gameplay insana", "protagonista em destaque + pico de energia"))
+        return (("UNREAL REACTION LIVE 😱", "reaction", "strong reaction + sudden audio burst")
+                if en else ("REAÇÃO ABSURDA AO VIVO 😱", "reação", "reação espontânea + pico de energia"))
+    if any(k in low for k in ("easter egg", "segredo", "secret", "detalhe", "detail", "ninguém percebeu", "nobody noticed", "plot twist")):
+        return (("NOBODY NOTICED THIS DETAIL!", "reveal", "hidden secret/detail + audio energy spike")
+                if en else ("NINGUÉM PERCEBEU ESSE DETALHE!", "revelação", "segredo/detalhe oculto + pico de energia"))
+    if any(k in low for k in ("fail", "erro", "bug", "glitch", "polêmica", "exposed", "truth", "verdade")):
+        return (("YOU WON'T BELIEVE WHAT HAPPENED 😱", "reveal", "unexpected moment + energy spike")
+                if en else ("OLHA O QUE ACONTECEU AQUI 😱", "curiosidade", "momento inesperado + pico de energia"))
     if hits:
         kw = hits[0].upper()
-        return ((f"{kw} IN GTA 6 IS INSANE!", "insane gameplay", f"trending keywords ({', '.join(hits[:3])}) + energy spike")
-                if en else (f"{kw} NO GTA 6 É ABSURDO!", "gameplay insana", f"palavras em alta ({', '.join(hits[:3])}) + pico de energia"))
+        return ((f"WAIT FOR THIS {kw} MOMENT!", "epic moment", f"trending keywords ({', '.join(hits[:3])}) + energy spike")
+                if en else (f"{kw}: OLHA ISSO AQUI!", "momento épico", f"palavras em alta ({', '.join(hits[:3])}) + pico de energia"))
     fallbacks = (
-        ["WAIT FOR THIS STREAM MOMENT 😱", "IS THIS EVEN REAL?!", "CHAT LOST IT AT THIS MOMENT!"]
-        if en else ["ESPERA PRA VER ESSA REAÇÃO 😱", "ISSO AO VIVO FOI REAL?!", "O CHAT SURTOU NESSA HORA!"]
+        ["WAIT FOR THIS MOMENT 😱", "IS THIS EVEN REAL?!", "EVERYONE LOST IT HERE!"]
+        if en else ["ESPERA PRA VER ESSA HORA 😱", "ISSO FOI REAL?!", "TODO MUNDO SURTOU AQUI!"]
     )
     return (fallbacks[idx % len(fallbacks)],
             "reaction" if en else "reação",
-            "audio intensity peak and reaction pacing" if en else "pico de reação/áudio e ritmo da live")
+            "audio intensity peak and reaction pacing" if en else "pico de reação/áudio e ritmo")
 
 
 def _anchor_start(t_peak: float, transcript: list[dict], duration: float, L: float) -> tuple[float, float]:
@@ -396,9 +389,9 @@ def heuristic_candidates(transcript, signals, cfg, duration: float,
     if not cands:  # sem áudio e sem fala: janelas regulares distribuídas
         step = max(float(ccfg["min_seconds"]), min(40.0, duration / max(target, 1)))
         cands = [{"start": float(s), "end": float(min(duration, s + step)),
-                  "hook": "INSANE MOMENT IN GTA 6!" if en else "MOMENTO INSANO NO GTA 6!",
-                  "reason": "gameplay highlight window" if en else "janela de gameplay",
-                  "category": "gameplay", "_src": "heurístico"}
+                  "hook": "INSANE MOMENT!" if en else "MOMENTO ÉPICO!",
+                  "reason": "video highlight window" if en else "janela de destaque do vídeo",
+                  "category": "highlight" if en else "destaque", "_src": "heurístico"}
                  for s in np.arange(0, max(duration - ccfg["min_seconds"], 1), step)]
     return cands
 

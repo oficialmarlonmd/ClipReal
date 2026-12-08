@@ -44,8 +44,9 @@ export function SettingsDialog({ open, initialTab, onOpenChange, onSaved, onJobs
   const [minScore, setMinScore] = useState("60");
   const [useVideo, setUseVideo] = useState(true);
 
-  const [chName, setChName] = useState("GTA VI");
-  const [handle, setHandle] = useState("@BabyDragonOFC");
+  const [chName, setChName] = useState("");
+  const [handle, setHandle] = useState("");
+  const [niche, setNiche] = useState("");
   const [cta, setCta] = useState("");
   const [ytStatus, setYtStatus] = useState("");
   const [cookiesStatus, setCookiesStatus] = useState("");
@@ -98,8 +99,9 @@ export function SettingsDialog({ open, initialTab, onOpenChange, onSaved, onJobs
         setCount(String(c.clips?.target_count ?? 15));
         setMinScore(String(c.clips?.min_score ?? 50));
         setUseVideo(c.llm?.use_video_analysis !== false);
-        setChName(c.channel?.name || "GTA VI");
-        setHandle(c.channel?.handle || "@BabyDragonOFC");
+        setChName(c.channel?.name || "");
+        setHandle(c.channel?.handle || "");
+        setNiche(c.channel?.niche || "");
         setCta(c.channel?.cta || "");
         setBrokerUrl(c.oauth_broker_url || c.auth?.broker_url || "");
         setYtConnected(Boolean(c.client_secret));
@@ -227,8 +229,9 @@ export function SettingsDialog({ open, initialTab, onOpenChange, onSaved, onJobs
         tiktok_redirect_uri: ttRedirect.trim() || null,
         auth: { broker_url: brokerUrl.trim().replace(/\/+$/, "") },
         channel: {
-          name: chName.trim() || "GTA VI",
-          handle: handle.trim() || "@BabyDragonOFC",
+          name: chName.trim() || "Meu Canal",
+          handle: handle.trim(),
+          niche: niche.trim(),
           cta: cta.trim(),
         },
         clips: {
@@ -618,15 +621,39 @@ export function SettingsDialog({ open, initialTab, onOpenChange, onSaved, onJobs
                 <div className="mt-3 flex flex-col gap-3">
                   <div>
                     <label className="mb-1 block text-xs text-zinc-400">Nome do canal</label>
-                    <input value={chName} onChange={(e) => setChName(e.target.value)} className={INPUT_CLS} />
+                    <input
+                      value={chName}
+                      onChange={(e) => setChName(e.target.value)}
+                      placeholder="Ex.: Meu Canal de Cortes"
+                      className={INPUT_CLS}
+                    />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs text-zinc-400">Handle (@)</label>
-                    <input value={handle} onChange={(e) => setHandle(e.target.value)} className={INPUT_CLS} />
+                    <input
+                      value={handle}
+                      onChange={(e) => setHandle(e.target.value)}
+                      placeholder="@seucanal"
+                      className={INPUT_CLS}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs text-zinc-400">Tema / Nicho (opcional)</label>
+                    <input
+                      value={niche}
+                      onChange={(e) => setNiche(e.target.value)}
+                      placeholder="Geral (adapta ao vídeo) ou ex.: Podcasts, Games, Futebol"
+                      className={INPUT_CLS}
+                    />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs text-zinc-400">CTA padrão</label>
-                    <input value={cta} onChange={(e) => setCta(e.target.value)} className={INPUT_CLS} />
+                    <input
+                      value={cta}
+                      onChange={(e) => setCta(e.target.value)}
+                      placeholder="Inscreva-se para mais cortes todos os dias!"
+                      className={INPUT_CLS}
+                    />
                   </div>
                 </div>
               </div>

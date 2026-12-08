@@ -259,7 +259,7 @@ def render_clip(clip_id: int, cfg: dict | None = None, transcript=None, signals=
                               censor_boxes=censor_boxes)
 
     frame = media.extract_frame(video, s + min(3.0, dur / 2), out_dir / "frame.jpg")
-    thumb = thumbnail.make_thumbnail(frame, thumb_text or clip.get("hook") or "GTA 6", out_dir / "thumb.jpg",
+    thumb = thumbnail.make_thumbnail(frame, thumb_text or clip.get("hook") or "SHORTS", out_dir / "thumb.jpg",
                                      size=(1080, 1920))
     meta = {k: clip.get(k) for k in ("title", "description", "hashtags", "tags", "score", "score_label",
                                      "breakdown", "hook", "reason", "category", "start", "end")}
@@ -282,7 +282,7 @@ def regen_metadata(clip_id: int) -> dict:
             h = int(m[1] or 0)
             sec = h * 3600 + int(m[2]) * 60 + int(m[3])
             chaps.append((float(sec), m[4].strip()))
-        default_chap = "Best GTA 6 Moments" if lang_utils.is_english(cfg.get("resolved_language")) else "Melhores Momentos GTA 6"
+        default_chap = "Best Moments" if lang_utils.is_english(cfg.get("resolved_language")) else "Melhores Momentos"
         meta = metadata.long_metadata(chaps or [(0.0, default_chap)], cfg)
     else:
         meta = metadata.shorts_metadata([clip], cfg, job.get("title") or "")[0]
@@ -386,7 +386,7 @@ def upload_tiktok_clip(clip_id: int, privacy_level: str | None = None, post_mode
 
 # ----------------------------------------------------------------- vídeo longo
 def enqueue_compilation(clip_ids: list[int], title: str = "") -> int:
-    jid = db.create_job(",".join(map(str, clip_ids)), kind="compilation", title=title or "Compilação GTA 6",
+    jid = db.create_job(",".join(map(str, clip_ids)), kind="compilation", title=title or "Compilação de Cortes",
                         options={"clip_ids": clip_ids})
     submit(process_compilation, jid)
     return jid

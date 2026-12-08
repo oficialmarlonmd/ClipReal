@@ -1,4 +1,4 @@
-"""Thumbnails estilo YouTube (Pillow): frame + contraste + texto gigante com contorno + selo GTA 6."""
+"""Thumbnails estilo YouTube (Pillow): frame + contraste + texto gigante com contorno + selo opcional."""
 from __future__ import annotations
 
 import os
@@ -31,7 +31,7 @@ def _cover(img: Image.Image, size: tuple[int, int]) -> Image.Image:
 
 
 def make_thumbnail(frame: Path, text: str, out: Path, size: tuple[int, int] = (1280, 720),
-                   badge: str = "GTA 6") -> Path:
+                   badge: str = "") -> Path:
     W, H = size
     img = _cover(Image.open(frame).convert("RGB"), size)
     img = ImageEnhance.Contrast(img).enhance(1.25)

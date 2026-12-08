@@ -10,7 +10,7 @@ import time
 
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    ap = argparse.ArgumentParser(prog="clipsreal", description="Clipagem automática com IA para o canal GTA VI")
+    ap = argparse.ArgumentParser(prog="clipsreal", description="Clipagem automática com IA para qualquer vídeo ou live")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("serve", help="Abre o painel web")

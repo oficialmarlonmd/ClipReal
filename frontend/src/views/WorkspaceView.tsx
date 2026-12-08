@@ -111,7 +111,7 @@ export function WorkspaceView({ status, onSaved }: Props) {
             <input
               value={channelName}
               onChange={(e) => setChannelName(e.target.value)}
-              placeholder="Ex.: GTA VI"
+              placeholder="Ex.: Meu Canal de Cortes"
               className={INPUT_CLS}
             />
           </div>
@@ -120,7 +120,7 @@ export function WorkspaceView({ status, onSaved }: Props) {
             <input
               value={handle}
               onChange={(e) => setHandle(e.target.value)}
-              placeholder="@BabyDragonOFC"
+              placeholder="@seucanal"
               className={INPUT_CLS}
             />
           </div>

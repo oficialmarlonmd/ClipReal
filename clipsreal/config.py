@@ -26,13 +26,14 @@ for d in (DATA, JOBS_DIR, UPLOADS_DIR, BROLL_DIR, CRED_DIR):
 
 DEFAULTS: dict = {
     "workspace": {
-        "plan": "Pro", "owner_name": "Criador GTA 6", "brand_tagline": "Clip'sStudio",
+        "plan": "Pro", "owner_name": "Criador", "brand_tagline": "Video Clip Studio",
         "license_key": "", "onboarding_dismissed": False,
     },
     "channel": {
-        "name": "GTA VI", "handle": "@", "language": "pt-BR",
-        "niche": "GTA 6", "default_hashtags": ["#GTA6", "#GTAVI", "#Shorts"],
-        "cta": "Inscreva-se para mais cortes de GTA 6!", "watermark_text": "@",
+        "name": "Meu Canal", "handle": "", "language": "pt-BR",
+        "niche": "Cortes virais de vídeos, lives, podcasts, games e entretenimento",
+        "default_hashtags": ["#Shorts", "#Viral", "#Clips"],
+        "cta": "Inscreva-se no canal para mais cortes todos os dias!", "watermark_text": "",
     },
     "llm": {"provider": "gemini", "model": "auto", "use_video_analysis": True,
             "max_video_minutes_for_upload": 50, "transcript_chunk_minutes": 10},
@@ -59,7 +60,11 @@ DEFAULTS: dict = {
     "auth": {"broker_url": ""},
     "monitor": {"interval_minutes": 30, "auto_upload": False, "sources": []},
     "ingest": {"cookies_from_browser": ""},
-    "trend_keywords": ["gta 6", "gta vi", "vice city", "lucia", "jason"],
+    "trend_keywords": [
+        "segredo", "revelação", "easter egg", "absurdo", "polêmica", "reação",
+        "inacreditável", "ninguém percebeu", "secret", "nobody noticed",
+        "plot twist", "unbelievable", "insane", "reaction",
+    ],
 }
 
 

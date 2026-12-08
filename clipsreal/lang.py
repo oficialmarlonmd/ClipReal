@@ -4,17 +4,16 @@ from __future__ import annotations
 import copy
 import re
 
-EN_CTA = "Subscribe to the channel for daily GTA 6 clips!"
-PT_CTA = "Inscreva-se no canal para cortes de GTA 6 todos os dias!"
-EN_NICHE = "GTA 6 / GTA VI (Grand Theft Auto VI) — clips, gameplay, secrets, news"
-PT_NICHE = "GTA 6 / GTA VI (Grand Theft Auto VI) — cortes, gameplay, segredos, notícias"
+EN_CTA = "Subscribe to the channel for daily clips and highlights!"
+PT_CTA = "Inscreva-se no canal para mais cortes todos os dias!"
+EN_NICHE = "Viral clips from videos, livestreams, podcasts, gaming, and entertainment"
+PT_NICHE = "Cortes virais de vídeos, lives, podcasts, games e entretenimento"
 
 EN_TREND_KEYWORDS = [
     "secret", "secrets", "easter egg", "nobody noticed", "detail", "details",
-    "police", "cop", "cops", "chase", "robbery", "heist", "stick up", "shootout",
-    "bug", "glitch", "physics", "insane", "crazy", "wild", "unreal", "leak",
-    "leaks", "trailer", "map", "car", "cars", "money", "cash", "release",
-    "tiger", "tigers", "baby", "jail", "prison", "fight", "plane",
+    "plot twist", "exposed", "truth", "reaction", "insane", "crazy", "wild",
+    "unbelievable", "unreal", "fail", "clutch", "highlight", "shocking",
+    "funny", "hilarious", "breaking", "news", "viral", "story", "debate",
 ]
 
 _EN_STOP = {
@@ -109,9 +108,9 @@ def apply_language_cfg(cfg: dict, lang: str | None) -> dict:
 
     if norm == "en":
         ch["language"] = "en"
-        if not cta or any(k in cta.lower() for k in ("inscreva", "cortes de gta", "todos os dias")):
+        if not cta or any(k in cta.lower() for k in ("inscreva", "cortes de", "todos os dias")):
             ch["cta"] = EN_CTA
-        if not niche or any(k in niche.lower() for k in ("cortes", "segredos", "notícias")):
+        if not niche or any(k in niche.lower() for k in ("cortes", "segredos", "notícias", "entretenimento")):
             ch["niche"] = EN_NICHE
         existing = {k.lower() for k in kws}
         for k in EN_TREND_KEYWORDS:
@@ -122,6 +121,6 @@ def apply_language_cfg(cfg: dict, lang: str | None) -> dict:
         ch["language"] = "pt-BR"
         if not cta or "subscribe" in cta.lower():
             ch["cta"] = PT_CTA
-        if not niche or "secrets, news" in niche.lower():
+        if not niche or any(k in niche.lower() for k in ("secrets, news", "viral clips from")):
             ch["niche"] = PT_NICHE
     return out

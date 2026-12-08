@@ -1,14 +1,14 @@
 channel:
-  name: GTA VI
-  handle: '@BabyDragonOFC'
+  name: Meu Canal
+  handle: ''
   language: pt-BR
-  niche: GTA 6 / GTA VI (Grand Theft Auto VI) — cortes, gameplay, segredos, notícias
+  niche: Cortes virais de vídeos, lives, podcasts, games e entretenimento
   default_hashtags:
-  - '#GTA6'
-  - '#GTAVI'
   - '#Shorts'
-  cta: Inscreva-se no canal para cortes de GTA 6 todos os dias!
-  watermark_text: '@BabyDragonOFC'
+  - '#Viral'
+  - '#Clips'
+  cta: Inscreva-se no canal para mais cortes todos os dias!
+  watermark_text: ''
 llm:
   provider: gemini
   model: auto
@@ -68,42 +68,26 @@ monitor:
   auto_upload: false
   sources: []
 trend_keywords:
-- gta 6
-- gta vi
-- gta6
-- vice city
-- leonida
-- lucia
-- jason
-- rockstar
-- trailer
-- easter egg
 - segredo
-- bug
-- glitch
-- polícia
-- perseguição
-- assalto
-- heist
-- online
-- mapa
-- carro
-- dinheiro
-- lançamento
-- gameplay
-- física
-- insano
-- absurdo
+- revelação
+- easter egg
 - ninguém percebeu
 - detalhe
-- port of gellhorn
-- ambrosia
-- grassrivers
-- keys
+- polêmica
+- reação
+- absurdo
+- insano
+- inacreditável
+- erro
+- fail
+- história
+- debate
+- plot twist
+- viral
 workspace:
   plan: agency
-  owner_name: Criador GTA 6
-  brand_tagline: GTA 6 Studio
+  owner_name: Criador
+  brand_tagline: Video Clip Studio
   license_key: ''
 instagram:
   login_type: instagram

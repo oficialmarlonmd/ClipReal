@@ -88,7 +88,7 @@ export function Sidebar({ view, onSelectView, status, onOpenSettings }: Props) {
           <div className="flex items-center justify-between text-xs">
             <span className="text-zinc-500">Canal</span>
             <span className="truncate max-w-[130px] font-medium text-zinc-200">
-              {status?.channel?.handle || "@BabyDragonOFC"}
+              {status?.channel?.handle || status?.channel?.name || "Configurar"}
             </span>
           </div>
           <div className="mt-2 flex items-center justify-between text-xs">

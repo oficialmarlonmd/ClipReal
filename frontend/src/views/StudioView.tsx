@@ -70,7 +70,7 @@ export function StudioView({
   const [optCensor, setOptCensor] = useState(true);
   const [autoUpload, setAutoUpload] = useState(false);
   const [optWm, setOptWm] = useState(true);
-  const [wmText, setWmText] = useState("@BabyDragonOFC");
+  const [wmText, setWmText] = useState("");
   const [wmHint, setWmHint] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -324,7 +324,7 @@ export function StudioView({
             value={source}
             onChange={(e) => setSource(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") handleSubmitUrl(); }}
-            placeholder="Cole a URL do YouTube, Twitch, Kick, Drive ou caminho local .mp4…"
+            placeholder="Cole qualquer link de vídeo (YouTube, Twitch, Kick, TikTok, Instagram, X, Drive) ou caminho .mp4…"
             aria-label="URL do vídeo ou caminho local"
             className="h-9 min-w-[260px] flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-[13px] text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
           />

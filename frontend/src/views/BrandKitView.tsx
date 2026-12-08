@@ -65,7 +65,7 @@ const INPUT_CLS =
 
 export function BrandKitView({ status, currentJobId, onSaved, onAfterRerender }: Props) {
   const [wmEnabled, setWmEnabled] = useState(true);
-  const [wmText, setWmText] = useState("@BabyDragonOFC");
+  const [wmText, setWmText] = useState("");
   const [wmPos, setWmPos] = useState("bottom-center");
   const [wmOpacity, setWmOpacity] = useState(65);
   const [wmSize, setWmSize] = useState(38);
